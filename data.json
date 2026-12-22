@@ -5,7 +5,15 @@
     "English": "2027-01-08"
   },
   "students": {
-    "Arun": {"Maths": "hard", "Python": "medium", "English": "easy"},
-    "Nila": {"Maths": "easy", "Python": "hard", "English": "medium"}
+    "Arun": {
+      "Maths": "hard",
+      "Python": "medium",
+      "English": "easy"
+    },
+    "Nila": {
+      "Maths": "easy",
+      "Python": "hard",
+      "English": "medium"
+    }
   }
 }

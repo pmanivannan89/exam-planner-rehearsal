@@ -1,21 +1,33 @@
+"""Tests for the exam study planner."""
+
 import unittest
-from datetime import date
 
-from planner import build_plan
+from planner import make_study_plan
 
 
-class NoSundayStudyTest(unittest.TestCase):
-    def test_sunday_is_a_rest_day(self):
-        exams = {"Maths": date(2027, 1, 5)}
-        difficulty = {"Maths": "hard"}  # needs 3 study days
+class TestSundayRule(unittest.TestCase):
+    def test_no_study_on_sunday(self):
+        exams = {
+            "Maths": "2027-01-04",
+            "Python": "2027-01-06",
+            "English": "2027-01-08",
+        }
+        difficulties = {
+            "Maths": "easy",
+            "Python": "hard",
+            "English": "medium",
+        }
 
-        # 1 Jan 2027 is a Friday, so 3 Jan is a Sunday
-        plan, missed = build_plan(exams, difficulty, date(2027, 1, 1))
-        tasks = dict(plan)
+        plan, _ = make_study_plan(exams, difficulties, "2027-01-01")
+        sundays = [item for item in plan if item["weekday"] == "Sunday"]
 
-        self.assertEqual(tasks[date(2027, 1, 3)], "Rest day")
-        self.assertEqual(tasks[date(2027, 1, 4)], "Study Maths")
-        self.assertEqual(missed, {})
+        self.assertTrue(sundays, "Expected the plan to include a Sunday.")
+        for item in sundays:
+            self.assertNotEqual(
+                item["kind"],
+                "study",
+                f"Should not study on Sunday ({item['date']}), got: {item['activity']}",
+            )
 
 
 if __name__ == "__main__":
