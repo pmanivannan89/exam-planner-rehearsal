@@ -1,0 +1,11 @@
+{
+  "exams": {
+    "Maths": "2027-01-04",
+    "Python": "2027-01-06",
+    "English": "2027-01-08"
+  },
+  "students": {
+    "Arun": {"Maths": "hard", "Python": "medium", "English": "easy"},
+    "Nila": {"Maths": "easy", "Python": "hard", "English": "medium"}
+  }
+}
